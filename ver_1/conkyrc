@@ -1,0 +1,99 @@
+-- vim: set ft=lua :
+
+conky.config = {
+    alignment = 'top_right',
+    background = false,
+    border_width = 1,
+    cpu_avg_samples = 2,
+    default_color = 'white',
+    default_outline_color = 'white',
+    default_shade_color = 'white',
+    double_buffer = true,
+    draw_borders = false,
+    draw_graph_borders = false,
+    draw_outline = false,
+    draw_shades = false,
+    extra_newline = false,
+    font = 'JetBrainsMono Nerd Font Bandit:size=10',
+    gap_x = 10,
+    gap_y = 60,
+    minimum_height = 1000,
+    minimum_width = 300,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+    out_to_ncurses = false,
+    out_to_stderr = false,
+    out_to_x = true,
+    own_window = true,
+    own_window_transparent = true,
+    own_window_argb_visual = true,
+    own_window_argb_value = 100,
+    own_window_class = 'Conky',
+    own_window_type = 'desktop',
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    show_graph_range = false,
+    show_graph_scale = false,
+    stippled_borders = 0,
+    update_interval = 1.0,
+    uppercase = false,
+    use_spacer = 'none',
+    use_xft = true,
+    xinerama_head = 0,
+
+    color1 = '#000000',
+    color2 = '#FFFFFF',
+}
+
+conky.text = [[
+SYSTEM ${hr 1}
+Hostname: ${alignr}${nodename}
+OS: $alignr ${execi 6000 lsb_release -d| awk '{$1=""; print $0}'}
+Kernel: $alignr $kernel
+Uptime:$alignr $uptime
+
+CPU ${hr 1}
+Intel Core i5-6300U ${alignr}CPU @ 2.40GHz
+CPU Freq: $alignr${freq_g}GHz
+CPU Usage: $alignr${cpu}%
+CPU Temp: ${alignr}${hwmon 1 temp 1}°C
+
+MEMORY ${hr 1}
+Usage: $memperc% ${alignr}Total: $memmax
+${membar 6}
+Used: $mem ${alignr}Avail: ${memavail}
+Swap used: ${alignr}${swapperc}% (${swap - ${swapfree}})
+
+DISK ${hr 1}
+Partition /: $alignr ${fs_free} free / ${fs_size}
+${fs_bar 6}
+
+TOP PROCESS ${hr 1}
+Process Name ${alignr}Mem%
+${execpi 10 bash ~/.config/conky/scripts/top-mem-by-name.sh}
+
+NETWORK ${hr 1}
+Download: ${alignr}${downspeedf wlp4s0}k/s (${totaldown wlp4s0})
+Upload: ${alignr}${upspeedf wlp4s0}k/s (${totalup wlp4s0})
+
+WEATHER ${hr 1}
+City: ${alignr}${execi 10 cat ~/.cache/weather.json | jq -r '.name' | sed "s|\<.|\U&|g"}
+Feels like: ${alignr}${execi 10 cat ~/.cache/weather.json | jq -r '.main.feels_like' | sed "s|\<.|\U&|g"}°C
+Humidity: ${alignr}${execi 10 cat ~/.cache/weather.json | jq -r '.main.humidity' | sed "s|\<.|\U&|g"}%
+Clouds: ${alignr}${execi 10 cat ~/.cache/weather.json | jq -r '.clouds.all' | sed "s|\<.|\U&|g"}%
+${execi 3600 ~/.config/conky/scripts/weather-v2.0.sh}
+${alignr}${font JetBrainsMono Nerd Font Bandit:size=22}${time %A}
+${alignr}${voffset -5}${font JetBrainsMono Nerd Font Bandit:size=18}${time %d %B %Y}
+${alignr}${voffset 5}${font Weather Icons:size=28}${execi 60 ~/.config/conky/scripts/weather-text-icon} ${font JetBrainsMono Nerd Font Bandit:size=28}${execi 120 cat ~/.cache/weather.json | jq '.main.temp' | awk '{print int($1+0.5)}'}°C${font}
+${alignr}${voffset 5}${font JetBrainsMono Nerd Font Bandit:size=14}${execi 10 cat ~/.cache/weather.json | jq -r '.weather[0].description' | sed "s|\<.|\U&|g"}${font}
+]]
+
+-- Process Name ${goto 216}CPU% ${alignr}Mem%
+-- ${top_mem name 1}${alignr}${goto 200}${top_mem cpu 1} ${alignr}${top_mem mem 1}
+-- ${top_mem name 2}${alignr}${goto 200}${top_mem cpu 2} ${alignr}${top_mem mem 2}
+-- ${top_mem name 3}${alignr}${goto 200}${top_mem cpu 3} ${alignr}${top_mem mem 3}
+-- ${top_mem name 4}${alignr}${goto 200}${top_mem cpu 4} ${alignr}${top_mem mem 4}
+-- ${top_mem name 5}${alignr}${goto 200}${top_mem cpu 5} ${alignr}${top_mem mem 5}
+-- ${top_mem name 6}${alignr}${goto 200}${top_mem cpu 6} ${alignr}${top_mem mem 6}
+-- ${top_mem name 7}${alignr}${goto 200}${top_mem cpu 7} ${alignr}${top_mem mem 7}
+-- ${top_mem name 8}${alignr}${goto 200}${top_mem cpu 8} ${alignr}${top_mem mem 8}
